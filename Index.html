@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free College & High School GPA Calculator (4.0 Scale) | Fast Online Tool</title>
+  <meta name="description" content="Calculate your semester and cumulative GPA instantly on a 4.0 scale. Free, mobile-friendly GPA and weighted grade calculator for college and high school students worldwide." />
+  <meta name="keywords" content="GPA calculator, college GPA calculator, cumulative GPA calculator, 4.0 scale GPA, grade calculator, student tools" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --danger: #ef4444;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .ad-slot {
+      background: #162032;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .result-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: linear-gradient(135deg, #064e3b, #0f766e);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+    .result-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #a7f3d0;
+    }
+    .result-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .result-meta {
+      text-align: right;
+      font-size: 0.9rem;
+      color: #d1fae5;
+    }
+    .course-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0f172a;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .btn {
+      padding: 10px 14px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #064e3b;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .btn-primary:hover { background: var(--primary-hover); color: #fff; }
+    .btn-secondary {
+      background: #334155;
+      color: var(--text);
+      margin-top: 8px;
+    }
+    .btn-remove {
+      background: transparent;
+      color: var(--danger);
+      font-size: 1.2rem;
+      padding: 6px 10px;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: var(--accent);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .faq h2 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+    .faq h3 {
+      font-size: 0.98rem;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      color: #e2e8f0;
+    }
+    .faq p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 24px;
+      padding-bottom: 20px;
+    }
+    @media (max-width: 520px) {
+      .course-row {
+        grid-template-columns: 1.6fr 1fr 0.9fr auto;
+        gap: 6px;
+      }
+      input, select { padding: 8px; font-size: 0.88rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Student GPA &amp; Grade Calculator</h1>
+      <p>Instant Semester &amp; Cumulative GPA Calculator (4.0 Scale)</p>
+    </header>
+
+    <!-- Top Ad Banner Slot (Replace with AdSense / Adsterra code later) -->
+    <div class="ad-slot" id="ad-top">Advertisement Space (728x90 / Responsive)</div>
+
+    <div class="result-banner">
+      <div>
+        <div class="result-label">Calculated GPA</div>
+        <div class="result-value" id="gpaDisplay">0.00</div>
+      </div>
+      <div class="result-meta">
+        <div>Total Credits: <strong id="creditsDisplay">0</strong></div>
+        <div>Quality Points: <strong id="pointsDisplay">0.00</strong></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Current Semester Courses</div>
+      <div id="courseList"></div>
+      <button class="btn btn-secondary" type="button" onclick="addCourse()">+ Add Another Course</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Optional: Previous Cumulative GPA</div>
+      <div class="grid-2">
+        <div>
+          <label style="font-size:0.82rem;color:var(--muted);">Prior GPA (e.g., 3.45)</label>
+          <input type="number" id="prevGpa" step="0.01" min="0" max="4.0" placeholder="0.00" oninput="calculateGPA()" />
+        </div>
+        <div>
+          <label style="font-size:0.82rem;color:var(--muted);">Prior Credits Earned</label>
+          <input type="number" id="prevCredits" step="1" min="0" placeholder="0" oninput="calculateGPA()" />
+        </div>
+      </div>
+      <button class="btn btn-primary" type="button" onclick="resetAll()">Reset Calculator</button>
+    </div>
+
+    <!-- Bottom Ad Banner Slot -->
+    <div class="ad-slot" id="ad-bottom">Advertisement Space (Responsive Banner)</div>
+
+    <div class="card faq">
+      <h2>How the 4.0 GPA Scale Works</h2>
+      <h3>How is semester GPA calculated?</h3>
+      <p>Multiply each course's grade point value (A = 4.0, B = 3.0, C = 2.0, D = 1.0, F = 0.0) by its credit hours to get quality points, then divide total quality points by total credit hours.</p>
+      <h3>How do I calculate cumulative GPA?</h3>
+      <p>Enter your current semester courses above, then add your previous cumulative GPA and prior earned credits in the optional section to see your updated overall GPA automatically.</p>
+    </div>
+
+    <footer>
+      Free Student GPA Calculator &bull; Built for Students Worldwide
+    </footer>
+  </div>
+
+  <script>
+    const gradePoints = {
+      "4.0": "A / A+ (4.0)",
+      "3.7": "A- (3.7)",
+      "3.3": "B+ (3.3)",
+      "3.0": "B (3.0)",
+      "2.7": "B- (2.7)",
+      "2.3": "C+ (2.3)",
+      "2.0": "C (2.0)",
+      "1.7": "C- (1.7)",
+      "1.3": "D+ (1.3)",
+      "1.0": "D (1.0)",
+      "0.0": "F (0.0)"
+    };
+
+    function createRow(name = "", grade = "4.0", credits = "3") {
+      const row = document.createElement("div");
+      row.className = "course-row";
+
+      let options = "";
+      for (const [val, label] of Object.entries(gradePoints)) {
+        options += `<option value="${val}" ${val === grade ? "selected" : ""}>${label}</option>`;
+      }
+
+      row.innerHTML = `
+        <input type="text" placeholder="Course (e.g. Math 101)" value="${name}" />
+        <select onchange="calculateGPA()">${options}</select>
+        <input type="number" min="0.5" max="20" step="0.5" value="${credits}" placeholder="Credits" oninput="calculateGPA()" />
+        <button class="btn btn-remove" type="button" title="Remove" onclick="removeRow(this)">&times;</button>
+      `;
+      return row;
+    }
+
+    function addCourse(name = "", grade = "4.0", credits = "3") {
+      document.getElementById("courseList").appendChild(createRow(name, grade, credits));
+      calculateGPA();
+    }
+
+    function removeRow(btn) {
+      const list = document.getElementById("courseList");
+      if (list.children.length > 1) {
+        btn.parentElement.remove();
+        calculateGPA();
+      }
+    }
+
+    function calculateGPA() {
+      const rows = document.querySelectorAll(".course-row");
+      let totalPoints = 0;
+      let totalCredits = 0;
+
+      rows.forEach(row => {
+        const grade = parseFloat(row.querySelector("select").value) || 0;
+        const credits = parseFloat(row.querySelector('input[type="number"]').value) || 0;
+        if (credits > 0) {
+          totalPoints += grade * credits;
+          totalCredits += credits;
+        }
+      });
+
+      const prevGpa = parseFloat(document.getElementById("prevGpa").value) || 0;
+      const prevCredits = parseFloat(document.getElementById("prevCredits").value) || 0;
+
+      if (prevCredits > 0 && prevGpa >= 0) {
+        totalPoints += prevGpa * prevCredits;
+        totalCredits += prevCredits;
+      }
+
+      const gpa = totalCredits > 0 ? (totalPoints / totalCredits) : 0;
+      document.getElementById("gpaDisplay").textContent = gpa.toFixed(2);
+      document.getElementById("creditsDisplay").textContent = totalCredits;
+      document.getElementById("pointsDisplay").textContent = totalPoints.toFixed(2);
+    }
+
+    function resetAll() {
+      document.getElementById("courseList").innerHTML = "";
+      document.getElementById("prevGpa").value = "";
+      document.getElementById("prevCredits").value = "";
+      init();
+    }
+
+    function init() {
+      addCourse("Course 1", "4.0", "3");
+      addCourse("Course 2", "3.7", "3");
+      addCourse("Course 3", "3.3", "4");
+      addCourse("Course 4", "4.0", "3");
+    }
+
+    init();
+  </script>
+</body>
+</html>
