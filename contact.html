@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Student GPA Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Fallback styling in case style.css is minimal */
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      color: #222;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 1.5rem;
+    }
+    nav a {
+      text-decoration: none;
+      color: #0056b3;
+      font-weight: 500;
+    }
+    h1, h2 {
+      color: #111;
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 500px;
+      margin-top: 1rem;
+    }
+    label {
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    input, textarea, select {
+      padding: 0.65rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    button {
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background-color: #0056b3;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #004494;
+    }
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ddd;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="index.html">GPA Calculator</a>
+      <a href="weighted-grade-calculator.html">Weighted Grade</a>
+      <a href="final-grade-calculator.html">Final Grade</a>
+      <a href="about.html">About</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contact Us</h1>
+    <p>
+      Have a question, found a calculation bug, or want to suggest a new grading scale?
+      We would love to hear from you.
+    </p>
+
+    <h2>Direct Email</h2>
+    <p>
+      You can email us directly at:
+      <a href="mailto:your-email@example.com">your-email@example.com</a>
+    </p>
+
+    <h2>Send a Quick Message</h2>
+    <form id="contactForm">
+      <label>
+        Your Name
+        <input type="text" id="senderName" placeholder="e.g., Alex" required />
+      </label>
+
+      <label>
+        Topic
+        <select id="topic">
+          <option value="Bug Report">Report a Bug</option>
+          <option value="Grading Scale Request">Request a Grading Scale</option>
+          <option value="General Feedback">General Feedback</option>
+        </select>
+      </label>
+
+      <label>
+        Message
+        <textarea id="message" rows="5" placeholder="Write your message here..." required></textarea>
+      </label>
+
+      <button type="submit">Open in Email App</button>
+    </form>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Student GPA Calculator. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const recipient = "your-email@example.com";
+      const name = document.getElementById("senderName").value.trim();
+      const topic = document.getElementById("topic").value;
+      const message = document.getElementById("message").value.trim();
+
+      const subject = encodeURIComponent(`[Student GPA Calculator] ${topic} from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nTopic: ${topic}\n\n${message}`);
+
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+    });
+  </script>
+</body>
+</html>
