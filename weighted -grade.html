@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weighted Grade Calculator — Global GPA Calculator</title>
+  <meta name="description" content="Calculate your weighted course grade from assignments, quizzes, midterms, CATs, and final exams." />
+  <style>
+    :root { --primary: #2563eb; --primary-dark: #1d4ed8; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: var(--primary); color: #fff; padding: 1.25rem 1rem; text-align: center; }
+    header h1 { margin: 0; font-size: 1.5rem; }
+    header p { margin: 0.35rem 0 0; font-size: 0.95rem; opacity: 0.9; }
+    nav { background: #1e293b; padding: 0.6rem; text-align: center; }
+    nav a { color: #e2e8f0; text-decoration: none; margin: 0 0.75rem; font-size: 0.9rem; }
+    nav a:hover { color: #fff; text-decoration: underline; }
+    .container { max-width: 850px; margin: 1.5rem auto; padding: 0 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; }
+    .row-header { font-weight: 600; font-size: 0.8rem; color: var(--muted); }
+    input { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
+    .btn { background: var(--primary); color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem; }
+    .btn-secondary { background: #e2e8f0; color: var(--text); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 0.5rem 0.7rem; }
+    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+    .result-box { background: #0f172a; color: #fff; padding: 1.25rem; border-radius: 10px; text-align: center; margin-top: 1.25rem; }
+    .result-score { font-size: 2.2rem; font-weight: 800; color: #38bdf8; }
+    footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Weighted Grade Calculator</h1>
+  <p>Calculate your current course percentage based on assignment, CAT, and exam weights</p>
+</header>
+
+<nav>
+  <a href="index.html">GPA Calculator</a>
+  <a href="weighted-grade.html">Weighted Grade</a>
+  <a href="final-grade.html">Final Exam</a>
+  <a href="about.html">About</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+</nav>
+
+<div class="container">
+  <div class="card">
+    <div class="row row-header">
+      <div>Assessment (e.g. CAT 1, Lab, Exam)</div>
+      <div>Score (%)</div>
+      <div>Weight (%)</div>
+      <div></div>
+    </div>
+    <div id="itemList"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" onclick="addRow()">+ Add Assessment</button>
+      <button type="button" class="btn" onclick="calcWeighted()">Calculate Grade</button>
+    </div>
+    <div class="result-box">
+      <div>Weighted Course Average</div>
+      <div class="result-score" id="weightedOut">0.00%</div>
+      <div id="weightSummary" style="font-size: 0.9rem; opacity: 0.85;">Total Weight: 0%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>How Weighted Grades Are Calculated</h2>
+    <p>Most university courses divide your final grade across multiple components—for example, <strong>15% Assignments</strong>, <strong>15% Continuous Assessment Tests (CATs)</strong>, and <strong>70% Final Exam</strong>. Multiply each score by its percentage weight, add them together, and divide by the total weight completed.</p>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Global GPA Calculator | <a href="about.html">About</a> | <a href="privacy-policy.html">Privacy Policy</a>
+</footer>
+
+<script>
+function addRow(label = "", score = "", weight = "") {
+  const list = document.getElementById("itemList");
+  const row = document.createElement("div");
+  row.className = "row";
+
+  const nameIn = document.createElement("input");
+  nameIn.type = "text";
+  nameIn.placeholder = "e.g. Midterm / CAT";
+  nameIn.value = label;
+
+  const scoreIn = document.createElement("input");
+  scoreIn.type = "number";
+  scoreIn.className = "w-score";
+  scoreIn.placeholder = "0-100";
+  scoreIn.value = score;
+  scoreIn.oninput = calcWeighted;
+
+  const weightIn = document.createElement("input");
+  weightIn.type = "number";
+  weightIn.className = "w-weight";
+  weightIn.placeholder = "Weight %";
+  weightIn.value = weight;
+  weightIn.oninput = calcWeighted;
+
+  const del = document.createElement("button");
+  del.type = "button";
+  del.className = "btn btn-danger";
+  del.textContent = "X";
+  del.onclick = function() { row.remove(); calcWeighted(); };
+
+  row.append(nameIn, scoreIn, weightIn, del);
+  list.appendChild(row);
+}
+
+function calcWeighted() {
+  const rows = document.querySelectorAll("#itemList .row");
+  let sum = 0, totalW = 0;
+  rows.forEach(r => {
+    const s = parseFloat(r.querySelector(".w-score").value);
+    const w = parseFloat(r.querySelector(".w-weight").value);
+    if (!isNaN(s) && !isNaN(w) && w > 0) {
+      sum += s * w;
+      totalW += w;
+    }
+  });
+  const avg = totalW > 0 ? (sum / totalW) : 0;
+  document.getElementById("weightedOut").textContent = avg.toFixed(2) + "%";
+  document.getElementById("weightSummary").textContent = "Total Weight Entered: " + totalW + "%";
+}
+
+addRow("Assignments", 80, 15);
+addRow("CAT / Midterm", 72, 15);
+addRow("Final Exam", 68, 70);
+calcWeighted();
+</script>
+</body>
+</html>
