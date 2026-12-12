@@ -1,113 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Global GPA Calculator — Worldwide Country &amp; Continent Grading Scales</title>
-  <meta name="google-site-verification" content="5OK-xRdJ10-p8NV3KqWx0BB8yorSFZ9rzA_Obmdsb-o" />
-  <meta name="description" content="Free worldwide GPA and CGPA calculator. Select your continent and country (USA, UK, Kenya, Uganda, Nigeria, India, Germany, Australia, and more) for instant results." />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Grade Calculator | Student GPA Calculator</title>
   <style>
-    :root { --primary: #2563eb; --primary-dark: #1d4ed8; --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b; --border: #e2e8f0; }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
-    header { background: var(--primary); color: #fff; padding: 1.25rem 1rem; text-align: center; }
-    header h1 { margin: 0; font-size: 1.5rem; }
-    header p { margin: 0.35rem 0 0; font-size: 0.95rem; opacity: 0.9; }
-    nav { background: #1e293b; padding: 0.6rem; text-align: center; }
-    nav a { color: #e2e8f0; text-decoration: none; margin: 0 0.75rem; font-size: 0.9rem; }
-    nav a:hover { color: #fff; text-decoration: underline; }
-    .container { max-width: 850px; margin: 1.5rem auto; padding: 0 1rem; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--muted); }
-    select, input { width: 100%; padding: 0.6rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; }
-    .scale-badge { background: #eff6ff; color: var(--primary-dark); padding: 0.65rem 0.9rem; border-radius: 8px; font-size: 0.88rem; margin-bottom: 1rem; border-left: 4px solid var(--primary); }
-    .course-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 0.5rem; align-items: center; margin-bottom: 0.6rem; }
-    .course-header { font-weight: 600; font-size: 0.8rem; color: var(--muted); }
-    .btn { background: var(--primary); color: #fff; border: none; padding: 0.65rem 1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.95rem; }
-    .btn:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: var(--text); }
-    .btn-danger { background: #fee2e2; color: #b91c1c; padding: 0.5rem 0.7rem; }
-    .actions { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
-    .result-box { background: #0f172a; color: #fff; padding: 1.25rem; border-radius: 10px; text-align: center; margin-top: 1.25rem; }
-    .result-score { font-size: 2.2rem; font-weight: 800; color: #38bdf8; }
-    footer { text-align: center; padding: 1.5rem; font-size: 0.85rem; color: var(--muted); }
-    @media (max-width: 600px) {
-      .selectors { grid-template-columns: 1fr; }
-      .course-row { grid-template-columns: 1.5fr 1fr 1fr 0.8fr auto; gap: 0.35rem; }
-      input, select { padding: 0.5rem; font-size: 0.85rem; }
-    }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1f2937; }
+    nav { margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid #e5e7eb; }
+    nav a { margin-right: 16px; color: #2563eb; text-decoration: none; font-weight: 500; }
+    label { display: block; margin-top: 16px; font-weight: 600; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-size: 16px; }
+    button { margin-top: 20px; width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 6px; font-size: 16px; font-weight: 600; cursor: pointer; }
+    #result { margin-top: 20px; padding: 14px; background: #f3f4f6; border-radius: 6px; font-weight: 600; display: none; }
+    .ad-slot { margin-top: 24px; text-align: center; overflow-x: auto; max-width: 100%; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 14px; }
+    footer a { color: #4b5563; margin-right: 12px; }
   </style>
 </head>
 <body>
+  <nav>
+    <a href="index.html">GPA Calculator</a>
+    <a href="final-grade.html">Final Grade Calculator</a>
+  </nav>
 
-<header>
-  <h1>Global GPA Calculator</h1>
-  <p>Select your continent &amp; country to calculate your GPA on your local university scale</p>
-</header>
+  <main>
+    <h1>Final Grade Calculator</h1>
+    <p>Find out what score you need on your final exam to reach your target grade.</p>
 
-<nav>
-  <a href="index.html">GPA Calculator</a>
-  <a href="weighted-grade.html">Weighted Grade</a>
-  <a href="final-grade.html">Final Exam</a>
-  <a href="about.html">About</a>
-  <a href="privacy-policy.html">Privacy Policy</a>
-</nav>
+    <label for="currentGrade">Current Grade (%)</label>
+    <input type="number" id="currentGrade" placeholder="e.g. 78" step="0.1">
 
-<div class="container">
-  <div class="card">
-    <div class="selectors">
-      <div>
-        <label for="continentSelect">1. Select Continent</label>
-        <select id="continentSelect" onchange="updateCountries()">
-          <option value="africa">Africa</option>
-          <option value="americas">Americas (North &amp; South)</option>
-          <option value="asia">Asia &amp; Middle East</option>
-          <option value="europe">Europe</option>
-          <option value="oceania">Oceania</option>
-        </select>
-      </div>
-      <div>
-        <label for="countrySelect">2. Select Country / Scale</label>
-        <select id="countrySelect" onchange="applyCountryScale()"></select>
-      </div>
+    <label for="targetGrade">Target Course Grade (%)</label>
+    <input type="number" id="targetGrade" placeholder="e.g. 85" step="0.1">
+
+    <label for="finalWeight">Final Exam Weight (%)</label>
+    <input type="number" id="finalWeight" placeholder="e.g. 30" step="0.1">
+
+    <button onclick="calculateFinal()">Calculate Needed Score</button>
+    <div id="result"></div>
+
+    <div class="ad-slot">
+      <script>
+        atOptions = {
+          'key' : 'e522b7ef48a89dffcb51595e578ad35f',
+          'format' : 'iframe',
+          'height' : 90,
+          'width' : 728,
+          'params' : {}
+        };
+      </script>
+      <script data-cfasync="false" src="https://bauval.org/22/e522b7ef48a89dffcb51595e578ad35f"></script>
     </div>
+  </main>
 
-    <div id="scaleInfo" class="scale-badge"></div>
+  <footer>
+    <a href="index.html">Home</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </footer>
 
-    <div class="course-row course-header">
-      <div>Course / Unit</div>
-      <div>Score (%)</div>
-      <div>Credits</div>
-      <div>Grade</div>
-      <div></div>
-    </div>
+  <script>
+    function calculateFinal() {
+      const current = parseFloat(document.getElementById('currentGrade').value);
+      const target = parseFloat(document.getElementById('targetGrade').value);
+      const weight = parseFloat(document.getElementById('finalWeight').value) / 100;
+      const resultBox = document.getElementById('result');
 
-    <div id="courseList"></div>
+      if (isNaN(current) || isNaN(target) || isNaN(weight) || weight <= 0 || weight > 1) {
+        resultBox.style.display = 'block';
+        resultBox.textContent = 'Please enter valid percentages (weight between 1% and 100%).';
+        return;
+      }
 
-    <div class="actions">
-      <button type="button" class="btn btn-secondary" onclick="addCourseRow()">+ Add Course</button>
-      <button type="button" class="btn" onclick="calculateGPA()">Calculate GPA</button>
-    </div>
-
-    <div class="result-box">
-      <div>Your Calculated GPA</div>
-      <div class="result-score" id="gpaDisplay">0.00 / 4.00</div>
-      <div id="summaryText" style="font-size: 0.9rem; opacity: 0.85;">Enter your marks and credits above</div>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2>How Worldwide GPA Calculation Works</h2>
-    <p>Different countries grade university courses on different scales—such as the <strong>4.0 scale</strong> in Kenya, the USA, and Canada, the <strong>5.0 scale</strong> in Uganda and Nigeria, or the <strong>10.0 CGPA scale</strong> in India. Regardless of the country, your GPA is a weighted average calculated by multiplying each course's grade points by its credit hours, then dividing by your total credits.</p>
-    <p>Simply pick your continent and country above, enter your percentage scores and credit weights, and the calculator automatically applies your local university cutoffs.</p>
-  </div>
-</div>
-
-<footer>
-  &copy; 2026 Global GPA Calculator | <a href="about.html">About</a> | <a href="privacy-policy.html">Privacy Policy</a>
-</footer>
-
-<script src="script.js"></script>
+      const needed = (target - current * (1 - weight)) / weight;
+      resultBox.style.display = 'block';
+      resultBox.textContent = `You need at least ${needed.toFixed(2)}% on your final exam to get ${target}%.`;
+    }
+  </script>
 </body>
 </html>
