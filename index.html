@@ -114,6 +114,9 @@ const countryData={
 function getCur(){return countryData[document.getElementById("continentSelect").value][document.getElementById("countrySelect").value]}
 function populateCountries(){const c=document.getElementById("continentSelect").value,s=document.getElementById("countrySelect");s.innerHTML=Object.keys(countryData[c]).map(k=>`<option value="${k}">${k}</option>`).join("");applyCountryScale()}
 function getOpts(){return getCur().grades.map(g=>`<option value="${g[1]}">${g[0]}</option>`).join("")}
+populateCountries();addCourse("Course 1",3);addCourse("Course 2",3);addCourse("Course 3",3);addCourse("Course 4",3);
 </script>
 </body>
+</html>
+
 </html>
