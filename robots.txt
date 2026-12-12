@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ericko3414.github.io/Student---gpa---Calculator-/sitemap.xml
